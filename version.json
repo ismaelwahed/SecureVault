@@ -1,5 +1,6 @@
 {
-  "version": "1.4.0",
-  "downloadUrl": "https://github.com/ismaelwahed/SecureVault/releases/latest",
-  "releaseNotes": "SecureVault v1.4.0 - Free public release with Liquid Glass UI, real-time backup progress bar, Google Drive backup, intruder detection, and 5 languages."
+  "version": "1.4.1",
+  "downloadUrl": "https://github.com/ismaelwahed/SecureVault/releases/download/v1.4.1/SecureVault_Setup.exe",
+  "sha256": "B000BA2AAFDA986FB5F02ABFCB9082B87FA58F361280B1D71A066CB12B03C856",
+  "releaseNotes": "SecureVault v1.4.1 - Password-protected uninstall (uninstall.guard), guaranteed vault safety, gentle 30-day backup reminder, and Backup dialog UI polish."
 }

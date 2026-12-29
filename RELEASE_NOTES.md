@@ -1,4 +1,4 @@
-# SecureVault v1.4.0 — Release Notes
+# SecureVault v1.4.1 — Release Notes
 
 **Live Download Page / صفحة التحميل:** [https://ismaelwahed.github.io/SecureVault/](https://ismaelwahed.github.io/SecureVault/)  
 **Free Public Release (إصدار عام مجاني بالكامل)**  
@@ -11,7 +11,7 @@
 
 | File | Size | SHA256 | VirusTotal |
 | --- | --- | --- | --- |
-| `SecureVault_Setup.exe` | **75.68 MB** (`79,357,306` bytes) | `CD43FC186F7FDDC0D65E5D03E4E5E14C4F30E69F79516CD8D118E871B5CBADE1` | [Check Hash](https://www.virustotal.com/gui/file/CD43FC186F7FDDC0D65E5D03E4E5E14C4F30E69F79516CD8D118E871B5CBADE1) |
+| `SecureVault_Setup.exe` | **75.69 MB** (`79,362,559` bytes) | `B000BA2AAFDA986FB5F02ABFCB9082B87FA58F361280B1D71A066CB12B03C856` | [Check Hash](https://www.virustotal.com/gui/file/B000BA2AAFDA986FB5F02ABFCB9082B87FA58F361280B1D71A066CB12B03C856) |
 
 Verify in PowerShell after downloading:
 
@@ -25,22 +25,40 @@ Get-FileHash .\SecureVault_Setup.exe -Algorithm SHA256
 
 | Platform / النظام | Status / الحالة |
 | --- | --- |
-| **Windows 10 / 11 (64-bit)** | ✅ **Available Now (`v1.4.0`) / متاح الآن** |
+| **Windows 10 / 11 (64-bit)** | ✅ **Available Now (`v1.4.1`) / متاح الآن** |
 | **Linux** | 🗓️ **Planned for future releases / مخطط له في الإصدارات القادمة** |
 | **macOS** | 🗓️ **Planned for future releases / مخطط له في الإصدارات القادمة** |
 
 - **English:**
-  - **Current Version (`v1.4.0`)** is available for **Windows 10 / 11 (64-bit)** only.
+  - **Current Version (`v1.4.1`)** is available for **Windows 10 / 11 (64-bit)** only.
   - **Upcoming Plans:** Planned support for **Linux** and **macOS** in future releases, alongside continuous updates and new features to make **SecureVault** even stronger, faster, and easier to use.
 - **العربية:**
-  - **الإصدار الحالي (`v1.4.0`)** متاح حالياً لنظام **Windows 10 / 11 (64-bit)** فقط.
+  - **الإصدار الحالي (`v1.4.1`)** متاح حالياً لنظام **Windows 10 / 11 (64-bit)** فقط.
   - **خارطة الطريق القادمة:** دعم أنظمة **Linux** و **macOS** في الإصدارات القادمة، مع تحديثات مستمرة وميزات جديدة لجعل **SecureVault** أقوى، وأسرع، وأسهل في الاستخدام.
+
+---
+
+## What's New in v1.4.1
+
+### English
+- **Password-Protected Uninstall**: Optional uninstall protection (`uninstall.guard`) secured with salted **PBKDF2-HMAC-SHA256** hashing and a masked bilingual password prompt inside the Windows uninstaller (supports custom password or reusing your Master Password).
+- **Guaranteed Vault Safety**: Uninstalling removes only application files—your encrypted vaults remain untouched and safe on disk. Creating a new vault inside the installation folder is now blocked to prevent accidental loss, and the uninstaller shows a clear confirmation notice.
+- **Gentle 30-Day Backup Reminder**: Non-intrusive indicator dot/badge on Settings and the Backup dialog when no backup exists yet or more than 30 days have passed since your last backup (zero annoying popups).
+- **UI Polish**: Widened `BackupDialog` to `560px` so both Google Drive buttons sit cleanly with generous spacing and zero clipping.
+- **Updated Publisher Metadata**: Bumped all binaries and installer metadata to `1.4.1.0` (`Eng Ismael Wahed`).
+
+### العربية
+- **حماية إلغاء التثبيت بكلمة مرور**: خيار حماية إزالة التثبيت (`uninstall.guard`) ببصمة مملّحة (**Salted PBKDF2-HMAC-SHA256**) مع نافذة كلمة مرور مقنّعة ثنائية اللغة داخل مُزيل التثبيت في ويندوز (يمكن استخدام كلمة مرور مخصصة أو كلمة المرور الرئيسية).
+- **ضمان أمان الخزنة بالكامل**: إزالة التثبيت تحذف ملفات البرنامج فقط وتُبقي خزنتك المشفرة آمنة دون مساس، مع منع إنشاء خزنة جديدة داخل مجلد تثبيت البرنامج وإظهار رسالة تأكيد واضحة قبل الإزالة.
+- **تذكير هادئ بالنسخ الاحتياطي (كل 30 يوماً)**: نقطة/شارة لطيفة على زر الإعدادات وقائمة النسخ الاحتياطي إذا لم تُؤخذ نسخة بعد أو مرّ أكثر من 30 يوماً (بدون أي نوافذ مزعجة).
+- **تحسين تصميم نافذة النسخ الاحتياطي**: توسيع `BackupDialog` إلى `560px` لظهور أزرار Google Drive بوضوح ومساحة مريحة دون أي اقتصاص.
+- **تحديث بيانات الإصدار والناشر**: ترقية جميع الملفات التنفيذية والمثبّت إلى `1.4.1.0` (`Eng Ismael Wahed`).
 
 ---
 
 ## Screenshots Preview / لقطات من الإصدار
 
-![SecureVault v1.4.0 Animated Walkthrough](https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/demo.gif)
+![SecureVault Animated Walkthrough](https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/demo.gif)
 
 | | |
 | :---: | :---: |
@@ -49,26 +67,6 @@ Get-FileHash .\SecureVault_Setup.exe -Algorithm SHA256
 | ![Secret Notes](https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/05-secret-notes.png)<br>**Secret Notes** · الملاحظات السرية | ![Trash](https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/06-trash.png)<br>**Trash** · سلة المهملات |
 | ![Intruder Tab](https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/07-intruder-tab.png)<br>**Intruder Detection (Demo)** · كشف المتطفلين | ![Backup Dialog](https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/08-backup-dialog.png)<br>**Backup & Google Drive** · النسخ الاحتياطي |
 | ![Preview Dialog](https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/09-preview-dialog.png)<br>**In-Memory Preview** · معاينة داخل الذاكرة | ![User Guide](https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/10-user-guide.png)<br>**User Guide** · دليل الاستخدام |
-
----
-
-## What's New in v1.4.0
-
-### English
-- **Liquid Glass UI Refresh**: Refined translucent glass styling for sidebar tabs, Settings menu, and key controls while staying fast and lightweight on 4 GB RAM laptops.
-- **Encrypted Backup with Real-Time Progress Bar & ETA**: Smooth `0% → 100%` progress indicator with live estimated time remaining when exporting local `.zip` backups or uploading to **Google Drive**.
-- **One-Click Google Drive Backup**: Auto-detects Google Drive for Desktop or opens your browser with the backup file highlighted for quick upload.
-- **Improved Image Preview Sizing**: Displays small images at their crisp native size without stretching and scales large images cleanly to fit, with a `100% / Fit` toggle.
-- **Lightweight Offline-Safe Update Checker**: Check for new versions from the Settings menu (never auto-downloads or executes files).
-- **Enhanced Privacy & Publisher Metadata**: Cleaned all visible UI text from internal paths/technical names across all 5 languages (`en`, `ar`, `fr`, `es`, `de`), and updated full publisher metadata (`Eng Ismael Wahed`, `1.4.0.0`).
-
-### العربية
-- **واجهة Liquid Glass عصرية**: تحديث تصميم الشريط الجانبي وقائمة الإعدادات والأزرار الرئيسية بطابع زجاجي داكن خفيف وسريع على أجهزة `4 GB RAM`.
-- **نسخ احتياطي مشفر بشريط تقدّم لحظي والوقت المتبقي (ETA)**: عرض نسبة الإنجاز (`0% → 100%`) والوقت المتوقع أثناء إنشاء النسخة المشفرة محلياً أو رفعها إلى **Google Drive**.
-- **نسخ احتياطي إلى Google Drive بضغطة واحدة**: يكتشف تطبيق Google Drive لسطح المكتب تلقائياً أو يفتح المتصفح مع تحديد الملف مباشرة للرفع السريع.
-- **إصلاح أبعاد معاينة الصور**: عرض الصور الصغيرة بدقتها الأصلية دون تمديد وتصغير الصور الكبيرة لتناسب الشاشة مع زر `100% / ملاءمة`.
-- **التحقق من التحديثات بأمان**: فحص اختياري لوجود إصدار أحدث من قائمة الإعدادات بدون أي تحميل أو تشغيل تلقائي.
-- **خصوصية أوضح للواجهة وبيانات الناشر**: إزالة التفاصيل والمسارات الداخلية من واجهة المستخدم في اللغات الخمس وتحديث بيانات الناشر الرسمية (`Eng Ismael Wahed`, `1.4.0.0`).
 
 ---
 

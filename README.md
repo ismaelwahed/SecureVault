@@ -1,6 +1,6 @@
-# SecureVault v1.4.0
+# SecureVault v1.4.1
 
-![Version](https://img.shields.io/badge/version-v1.4.0-0ea5e9?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v1.4.1-0ea5e9?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-2563eb?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-Freeware%20%E2%80%94%20Proprietary-6366f1?style=for-the-badge)
 ![Languages](https://img.shields.io/badge/languages-5%20Languages-38bdf8?style=for-the-badge)
@@ -13,7 +13,7 @@
 > **Free Release (مجاني بالكامل)** — Closed-source proprietary software.  
 > **Developed by Eng Ismael Wahed**
 
-![SecureVault v1.4.0 Animated Walkthrough](screenshots/demo.gif)
+![SecureVault v1.4.1 Animated Walkthrough](screenshots/demo.gif)
 
 ---
 
@@ -21,17 +21,17 @@
 
 | Platform / النظام | Status / الحالة |
 | --- | --- |
-| **Windows 10 / 11 (64-bit)** | ✅ **Available Now (`v1.4.0`) / متاح الآن** |
+| **Windows 10 / 11 (64-bit)** | ✅ **Available Now (`v1.4.1`) / متاح الآن** |
 | **Linux** | 🗓️ **Planned for future releases / مخطط له في الإصدارات القادمة** |
 | **macOS** | 🗓️ **Planned for future releases / مخطط له في الإصدارات القادمة** |
 
 - **English:**
-  - **Current Version (`v1.4.0`)** is available for **Windows 10 / 11 (64-bit)** only.
+  - **Current Version (`v1.4.1`)** is available for **Windows 10 / 11 (64-bit)** only.
   - **Upcoming Plans:**
     - Expanding support to **Linux** and **macOS** in future releases.
     - Continuous updates and new features to make **SecureVault** even stronger, faster, and easier to use.
 - **العربية:**
-  - **الإصدار الحالي (`v1.4.0`)** متاح حالياً لنظام **Windows 10 / 11 (64-bit)** فقط.
+  - **الإصدار الحالي (`v1.4.1`)** متاح حالياً لنظام **Windows 10 / 11 (64-bit)** فقط.
   - **خارطة الطريق القادمة:**
     - إضافة دعم أنظمة **Linux** و **macOS** في الإصدارات القادمة بإذن الله.
     - تحديثات مستمرة وميزات جديدة لجعل **SecureVault** أقوى، وأسرع، وأسهل في الاستخدام.
@@ -65,7 +65,8 @@
 - **Secret Notes** — Built-in encrypted notepad for private notes, codes, and sensitive text—cleared from memory automatically on lock.
 - **Internal Organization** — Custom **Folders**, instant live **Search & Type Filter**, **Built-in Trash** (soft delete with 30-day retention and restore), and **Secondary Space** support.
 - **Smart Auto-Lock** — Automatically locks the vault after inactivity or immediately when locking Windows (`Win+L`).
-- **Encrypted Backup (`.zip`) & Google Drive** — Create encrypted backups with a **real-time progress bar & ETA**, and send them directly to **Google Drive** (auto-detects Google Drive for Desktop or opens your browser for quick drag-and-drop).
+- **Encrypted Backup (`.zip`) & Google Drive** — Create encrypted backups with a **real-time progress bar & ETA**, send them directly to **Google Drive**, and get a gentle **30-day backup reminder** badge (no annoying popups).
+- **Password-Protected Uninstall & Vault Safety** — Optional uninstall password protection keeps unauthorized users from removing the app, and uninstalling removes only application files—your encrypted vaults remain untouched and safe on disk.
 - **5 Languages (Full RTL/LTR)** — Instant runtime switching between **English**, **العربية (RTL)**, **Français**, **Español**, and **Deutsch** with a modern **Liquid Glass** dark UI.
 - **Windows Integration & Offline Guide** — Optional Windows Explorer right-click menu integration (*no Administrator privileges required*) and a built-in offline User Guide.
 
@@ -81,8 +82,8 @@
 Get-FileHash .\SecureVault_Setup.exe -Algorithm SHA256
 ```
 
-- **SHA256:** `CD43FC186F7FDDC0D65E5D03E4E5E14C4F30E69F79516CD8D118E871B5CBADE1`
-- **VirusTotal Scan:** [Inspect hash on VirusTotal](https://www.virustotal.com/gui/file/CD43FC186F7FDDC0D65E5D03E4E5E14C4F30E69F79516CD8D118E871B5CBADE1)
+- **SHA256:** `B000BA2AAFDA986FB5F02ABFCB9082B87FA58F361280B1D71A066CB12B03C856`
+- **VirusTotal Scan:** [Inspect hash on VirusTotal](https://www.virustotal.com/gui/file/B000BA2AAFDA986FB5F02ABFCB9082B87FA58F361280B1D71A066CB12B03C856)
 
 Compare the output hash with the `SHA256` published in the release notes for your version.
 
@@ -109,7 +110,8 @@ Because this free independent release is distributed without a commercial code-s
 - **ملاحظات سرية مشفرة** — مفكرة خاصة مدمجة لحفظ النصوص والمعلومات الحساسة وتفريغها من الذاكرة فوراً عند القفل.
 - **تنظيم داخلي ذكي** — مجلدات مخصصة، بحث فوري وتصفية حسب النوع، **سلة مهملات مدمجة** (حفظ لمدة 30 يوماً مع الاستعادة)، ودعم **المساحة الإضافية**.
 - **قفل تلقائي ذكي** — قفل الخزنة تلقائياً عند الخمول أو فوراً عند قفل ويندوز (`Win+L`).
-- **نسخ احتياطي مشفر (`.zip`) و Google Drive** — إنشاء نسخ احتياطية مشفرة مع **شريط تقدّم لحظي والوقت المتبقي (ETA)**، وخيار الإرسال المباشر إلى **Google Drive**.
+- **نسخ احتياطي مشفر (`.zip`) و Google Drive** — إنشاء نسخ احتياطية مشفرة مع **شريط تقدّم لحظي والوقت المتبقي (ETA)**، وخيار الإرسال المباشر إلى **Google Drive**، وتذكير هادئ كل **30 يوماً**.
+- **حماية إلغاء التثبيت بكلمة مرور وأمان الخزنة** — خيار قفل إزالة التثبيت بكلمة مرور لمنع الحذف غير المصرّح به، مع ضمان بقاء خزنتك المشفرة آمنة تماماً حتى بعد إزالة البرنامج.
 - **5 لغات (دعم كامل لـ RTL/LTR)** — تبديل فوري بين **العربية** و**English** و**Français** و**Español** و**Deutsch** مع واجهة داكنة عصرية بتصميم **Liquid Glass**.
 - **تكامل مع ويندوز ودليل استخدام** — خيار الإضافة إلى قائمة النقر بالزر الأيمن في مستكشف ويندوز (بدون صلاحيات مسؤول) ودليل استخدام مدمج يعمل بدون إنترنت.
 
@@ -125,8 +127,8 @@ Because this free independent release is distributed without a commercial code-s
 Get-FileHash .\SecureVault_Setup.exe -Algorithm SHA256
 ```
 
-- **بصمة SHA256:** `CD43FC186F7FDDC0D65E5D03E4E5E14C4F30E69F79516CD8D118E871B5CBADE1`
-- **فحص VirusTotal:** [تحقّق من البصمة على VirusTotal](https://www.virustotal.com/gui/file/CD43FC186F7FDDC0D65E5D03E4E5E14C4F30E69F79516CD8D118E871B5CBADE1)
+- **بصمة SHA256:** `B000BA2AAFDA986FB5F02ABFCB9082B87FA58F361280B1D71A066CB12B03C856`
+- **فحص VirusTotal:** [تحقّق من البصمة على VirusTotal](https://www.virustotal.com/gui/file/B000BA2AAFDA986FB5F02ABFCB9082B87FA58F361280B1D71A066CB12B03C856)
 
 #### ملاحظة حول Windows SmartScreen
 
