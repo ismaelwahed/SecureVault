@@ -29,6 +29,18 @@
 
 ---
 
+## Screenshots / لقطات من داخل البرنامج
+
+| | |
+| :---: | :---: |
+| ![Login Screen — English](screenshots/01-login-en.png)<br>**Login Screen (English)**<br>شاشة فتح الخزنة (إنجليزي) | ![Login Screen — Arabic RTL](screenshots/02-login-ar-rtl.png)<br>**Login Screen (Arabic RTL)**<br>شاشة فتح الخزنة (عربي بالكامل RTL) |
+| ![Main Vault Files](screenshots/03-main-files.png)<br>**Vault Files & Folders**<br>إدارة الملفات والمجلدات مع الشريط الجانبي | ![Settings Dropdown Menu](screenshots/04-settings-dropdown.png)<br>**Liquid Glass Settings Menu**<br>قائمة الإعدادات الزجاجية الموحّدة |
+| ![Secret Notes](screenshots/05-secret-notes.png)<br>**Encrypted Secret Notes**<br>الملاحظات السرية المشفّرة | ![Built-in Trash](screenshots/06-trash.png)<br>**Built-in Trash (30-Day Recovery)**<br>سلة المهملات المدمجة مع الاستعادة |
+| ![Intruder Detection](screenshots/07-intruder-tab.png)<br>**Intruder Detection Log (Demo Placeholder)**<br>سجل كشف المتطفلين (صورة تجريبية) | ![Encrypted Backup Dialog](screenshots/08-backup-dialog.png)<br>**Encrypted Backup & Google Drive**<br>النسخ الاحتياطي المشفّر و Google Drive |
+| ![In-Memory Preview](screenshots/09-preview-dialog.png)<br>**Safe In-Memory Preview (`100% / Fit`)**<br>معاينة آمنة داخل الذاكرة بدون ملفات مؤقتة | ![Built-in User Guide](screenshots/10-user-guide.png)<br>**Built-in Offline User Guide**<br>دليل الاستخدام المدمج بدون إنترنت |
+
+---
+
 ## English Overview
 
 **SecureVault** is a lightweight, privacy-first Windows desktop application designed to encrypt and protect your personal files, photos, videos, documents, and secret notes completely offline—no cloud accounts, no telemetry, and no background tracking.

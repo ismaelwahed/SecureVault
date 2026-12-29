@@ -37,6 +37,18 @@ Get-FileHash .\SecureVault_Setup.exe -Algorithm SHA256
 
 ---
 
+## Screenshots Preview / لقطات من الإصدار
+
+| | |
+| :---: | :---: |
+| ![Login Screen — English](https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/01-login-en.png)<br>**Login Screen (EN)** · شاشة الدخول | ![Login Screen — Arabic RTL](https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/02-login-ar-rtl.png)<br>**Login Screen (AR RTL)** · واجهة عربية كاملة |
+| ![Main Vault Files](https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/03-main-files.png)<br>**Files & Folders** · الملفات والمجلدات | ![Settings Dropdown](https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/04-settings-dropdown.png)<br>**Settings Menu** · قائمة الإعدادات |
+| ![Secret Notes](https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/05-secret-notes.png)<br>**Secret Notes** · الملاحظات السرية | ![Trash](https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/06-trash.png)<br>**Trash** · سلة المهملات |
+| ![Intruder Tab](https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/07-intruder-tab.png)<br>**Intruder Detection (Demo)** · كشف المتطفلين | ![Backup Dialog](https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/08-backup-dialog.png)<br>**Backup & Google Drive** · النسخ الاحتياطي |
+| ![Preview Dialog](https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/09-preview-dialog.png)<br>**In-Memory Preview** · معاينة داخل الذاكرة | ![User Guide](https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/10-user-guide.png)<br>**User Guide** · دليل الاستخدام |
+
+---
+
 ## What's New in v1.4.0
 
 ### English
