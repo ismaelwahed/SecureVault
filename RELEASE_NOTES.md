@@ -20,6 +20,23 @@ Get-FileHash .\SecureVault_Setup.exe -Algorithm SHA256
 
 ---
 
+## Platform Support & Roadmap / الأنظمة المدعومة وخارطة الطريق
+
+| Platform / النظام | Status / الحالة |
+| --- | --- |
+| **Windows 10 / 11 (64-bit)** | ✅ **Available Now (`v1.4.0`) / متاح الآن** |
+| **Linux** | 🗓️ **Planned for future releases / مخطط له في الإصدارات القادمة** |
+| **macOS** | 🗓️ **Planned for future releases / مخطط له في الإصدارات القادمة** |
+
+- **English:**
+  - **Current Version (`v1.4.0`)** is available for **Windows 10 / 11 (64-bit)** only.
+  - **Upcoming Plans:** Planned support for **Linux** and **macOS** in future releases, alongside continuous updates and new features to make **SecureVault** even stronger, faster, and easier to use.
+- **العربية:**
+  - **الإصدار الحالي (`v1.4.0`)** متاح حالياً لنظام **Windows 10 / 11 (64-bit)** فقط.
+  - **خارطة الطريق القادمة:** دعم أنظمة **Linux** و **macOS** في الإصدارات القادمة، مع تحديثات مستمرة وميزات جديدة لجعل **SecureVault** أقوى، وأسرع، وأسهل في الاستخدام.
+
+---
+
 ## What's New in v1.4.0
 
 ### English

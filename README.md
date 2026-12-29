@@ -8,6 +8,27 @@
 
 ---
 
+## Platform Support & Roadmap / الأنظمة المدعومة وخارطة الطريق
+
+| Platform / النظام | Status / الحالة |
+| --- | --- |
+| **Windows 10 / 11 (64-bit)** | ✅ **Available Now (`v1.4.0`) / متاح الآن** |
+| **Linux** | 🗓️ **Planned for future releases / مخطط له في الإصدارات القادمة** |
+| **macOS** | 🗓️ **Planned for future releases / مخطط له في الإصدارات القادمة** |
+
+- **English:**
+  - **Current Version (`v1.4.0`)** is available for **Windows 10 / 11 (64-bit)** only.
+  - **Upcoming Plans:**
+    - Expanding support to **Linux** and **macOS** in future releases.
+    - Continuous updates and new features to make **SecureVault** even stronger, faster, and easier to use.
+- **العربية:**
+  - **الإصدار الحالي (`v1.4.0`)** متاح حالياً لنظام **Windows 10 / 11 (64-bit)** فقط.
+  - **خارطة الطريق القادمة:**
+    - إضافة دعم أنظمة **Linux** و **macOS** في الإصدارات القادمة بإذن الله.
+    - تحديثات مستمرة وميزات جديدة لجعل **SecureVault** أقوى، وأسرع، وأسهل في الاستخدام.
+
+---
+
 ## English Overview
 
 **SecureVault** is a lightweight, privacy-first Windows desktop application designed to encrypt and protect your personal files, photos, videos, documents, and secret notes completely offline—no cloud accounts, no telemetry, and no background tracking.
