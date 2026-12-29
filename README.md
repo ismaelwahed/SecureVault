@@ -38,6 +38,20 @@
 
 ---
 
+## Password-Protected Uninstall & Vault Safety / حماية إلغاء التثبيت بكلمة مرور وأمان الخزنة
+
+- **English:**
+  1. **Dedicated Uninstall Password:** Enable optional **Protect Uninstall** inside **Settings (`⚙`)** to prevent unauthorized or accidental removal of SecureVault from Windows Control Panel / Settings.
+  2. **Guaranteed Vault Data Safety:** Even when uninstalled with the password, **only application files are removed** — your encrypted vaults and notes remain completely untouched and safe on disk. Creating a new vault inside the installation folder is also blocked automatically.
+  3. **Gentle 30-Day Backup Reminder:** A subtle badge on **Settings (`⚙`)** and the **Backup** menu reminds you if no backup exists yet or more than **30 days** have passed since your last encrypted backup (zero annoying popups).
+
+- **العربية:**
+  1. **كلمة مرور مخصصة لحماية الإزالة:** يمكنك تفعيل خيار **حماية إلغاء التثبيت** من داخل **الإعدادات (`⚙`)** لمنع إزالة البرنامج بدون إذنك أو عن طريق الخطأ من لوحة تحكم ويندوز.
+  2. **أمان مضمون لبيانات الخزنة:** حتى عند إزالة التثبيت بعد إدخال كلمة المرور الصحيحة، **يتم حذف ملفات البرنامج فقط** — وتبقى خزنتك المشفّرة وملاحظاتك آمنة تماماً كما هي على القرص، كما يمنع التطبيق إنشاء خزنة داخل مجلد التثبيت.
+  3. **تذكير هادئ كل 30 يوماً بالنسخ الاحتياطي:** شارة بسيطة على زر **الإعدادات (`⚙`)** وقائمة **النسخ الاحتياطي** تذكّرك إذا لم تُؤخذ نسخة بعد أو مرّ أكثر من **30 يوماً** على آخر نسخة احتياطية مشفّرة (بدون أي نوافذ مزعجة).
+
+---
+
 ## Screenshots / لقطات من داخل البرنامج
 
 | | |

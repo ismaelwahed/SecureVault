@@ -312,6 +312,18 @@
     }
     .feature-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
     .feature-card p { font-size: 0.9rem; color: var(--muted); }
+    .feature-highlight {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(20, 32, 54, 0.72));
+      border-color: rgba(56, 189, 248, 0.42);
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .feature-highlight .feat-icon { flex-shrink: 0; margin-bottom: 0; width: 48px; height: 48px; font-size: 1.4rem; }
+    @media (max-width: 640px) {
+      .feature-highlight { flex-direction: column; gap: 12px; }
+    }
 
     /* Gallery */
     .gallery-grid {
@@ -576,6 +588,16 @@
             <p data-en="Switch instantly between English, Arabic (RTL), French, Spanish, and German with a sleek dark Liquid Glass interface." data-ar="تبديل فوري بين العربية (RTL) والإنجليزية والفرنسية والإسبانية والألمانية بواجهة Liquid Glass داكنة وعصرية.">
               Switch instantly between English, Arabic (RTL), French, Spanish, and German with a sleek dark Liquid Glass interface.
             </p>
+          </article>
+
+          <article class="glass feature-card feature-highlight">
+            <div class="feat-icon">🛡️</div>
+            <div>
+              <h3 data-en="Password-Protected Uninstall &amp; Guaranteed Vault Safety" data-ar="حماية إلغاء التثبيت بكلمة مرور وأمان الخزنة المضمون">Password-Protected Uninstall &amp; Guaranteed Vault Safety</h3>
+              <p data-en="Enable a dedicated Uninstall Password inside Settings (⚙) to block unauthorized or accidental removal from Windows Control Panel. Even after uninstalling, only application files are removed — your encrypted vaults stay untouched and safe on disk, backed by a gentle 30-day backup reminder." data-ar="فعّل كلمة مرور مخصصة لحماية إلغاء التثبيت من داخل الإعدادات (⚙) لمنع حذف البرنامج دون إذنك أو بالخطأ من ويندوز. وحتى بعد إزالة التثبيت، تُحذف ملفات البرنامج فقط وتبقى خزنتك المشفّرة آمنة تماماً على القرص، مع تذكير هادئ بالنسخ الاحتياطي كل 30 يوماً.">
+                Enable a dedicated Uninstall Password inside Settings (⚙) to block unauthorized or accidental removal from Windows Control Panel. Even after uninstalling, only application files are removed — your encrypted vaults stay untouched and safe on disk, backed by a gentle 30-day backup reminder.
+              </p>
+            </div>
           </article>
         </div>
       </div>
