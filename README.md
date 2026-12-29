@@ -1,0 +1,103 @@
+# SecureVault v1.4.0
+
+**100% Offline AES-256-GCM Encrypted Personal Vault for Windows**  
+**خزنة رقمية شخصية مشفّرة بالكامل وتعمل بدون إنترنت على ويندوز**
+
+> **Free Release (مجاني بالكامل)** — Closed-source proprietary software.  
+> **Developed by Eng Ismael Wahed**
+
+---
+
+## English Overview
+
+**SecureVault** is a lightweight, privacy-first Windows desktop application designed to encrypt and protect your personal files, photos, videos, documents, and secret notes completely offline—no cloud accounts, no telemetry, and no background tracking.
+
+### Key Features
+
+- **Strong Offline Encryption (`AES-256-GCM` + `PBKDF2-SHA256`)** — All files, metadata, and notes are encrypted locally on your device using industry-standard authenticated encryption. Optimized to run smoothly on **4 GB RAM** laptops.
+- **Offline Two-Factor Authentication (2FA / TOTP)** — Protect vault access with a 6-digit code via **Google Authenticator**, **Microsoft Authenticator**, or **Authy**, including a scannable offline **QR Code** setup wizard.
+- **Optional Action PIN** — Add a secondary 4–6 digit PIN to lock sensitive actions (Preview, Move, Extract, Delete) and section switching, with safe **Master Password reset** if forgotten.
+- **Printable Emergency Recovery Kit** — Generate a print-ready HTML Emergency Kit with an embedded offline **QR Code**, verify your saved key anytime, or regenerate a fresh key with progressive cooldown protection.
+- **Intruder Detection** — Captures a silent webcam snapshot (via OpenCV) after **3 consecutive wrong password attempts**, enforces progressive lockout cooldowns, and stores encrypted alerts inside a dedicated **Intruder** tab.
+- **Safe In-Memory Preview** — Preview **images** (native aspect ratio with `100% / Fit` toggle), **text files** (`.txt`, `.log`, `.md`, `.csv`, `.json`), and **Word documents** (`.docx`) directly in memory without leaving plaintext copies on disk. Built-in **video player** automatically wipes temporary playback files upon closing.
+- **Secret Notes** — Built-in encrypted notepad for private notes, codes, and sensitive text—cleared from memory automatically on lock.
+- **Internal Organization** — Custom **Folders**, instant live **Search & Type Filter**, **Built-in Trash** (soft delete with 30-day retention and restore), and **Secondary Space** support.
+- **Smart Auto-Lock** — Automatically locks the vault after inactivity or immediately when locking Windows (`Win+L`).
+- **Encrypted Backup (`.zip`) & Google Drive** — Create encrypted backups with a **real-time progress bar & ETA**, and send them directly to **Google Drive** (auto-detects Google Drive for Desktop or opens your browser for quick drag-and-drop).
+- **5 Languages (Full RTL/LTR)** — Instant runtime switching between **English**, **العربية (RTL)**, **Français**, **Español**, and **Deutsch** with a modern **Liquid Glass** dark UI.
+- **Windows Integration & Offline Guide** — Optional Windows Explorer right-click menu integration (*no Administrator privileges required*) and a built-in offline User Guide.
+
+### Download & Install
+
+1. Go to the [**Releases**](../../releases/latest) page and download **`SecureVault_Setup.exe`**.
+2. **System Requirements**: Windows 10 / 11 (64-bit). Fully self-contained — **no .NET installation required**.
+3. Run `SecureVault_Setup.exe` and follow the setup wizard.
+
+#### Verify Integrity (SHA256)
+
+```powershell
+Get-FileHash .\SecureVault_Setup.exe -Algorithm SHA256
+```
+
+Compare the output hash with the `SHA256` published in the release notes for your version.
+
+#### Windows SmartScreen Note
+
+Because this free independent release is distributed without a commercial code-signing certificate, Windows SmartScreen may show *"Windows protected your PC"* on first launch. To proceed after verifying the official SHA256 checksum:
+
+**Click `More info` → `Run anyway`.**
+
+---
+
+## نظرة عامة باللغة العربية
+
+**SecureVault** هو تطبيق ويندوز خفيف ومجاني بالكامل يركز على الخصوصية لحماية وتشفير ملفاتك الشخصية وصورك وفيديوهاتك ومستنداتك وملاحظاتك السرية **بدون إنترنت نهائياً** — بدون حسابات سحابية وبدون أي تتبع.
+
+### أبرز المميزات
+
+- **تشفير قوي محلي (`AES-256-GCM` + `PBKDF2-SHA256`)** — جميع ملفاتك وملاحظاتك تُشفَّر محلياً على جهازك فقط. التطبيق خفيف ومصمم للعمل بسلاسة حتى على الأجهزة ذات ذاكرة **4 GB RAM**.
+- **مصادقة ثنائية بدون إنترنت (2FA / TOTP)** — حماية إضافية برمز من 6 أرقام عبر **Google Authenticator** أو **Microsoft Authenticator** أو **Authy** مع معالج إعداد مزود بـ **QR Code**.
+- **رمز PIN اختياري للعمليات** — قفل إضافي من 4–6 أرقام لحماية الإجراءات الحساسة (المعاينة، النقل، الاستخراج، الحذف) والتبديل بين الأقسام، مع إمكانية إعادة التعيين باستخدام كلمة المرور الرئيسية.
+- **حقيبة طوارئ قابلة للطباعة (Emergency Recovery Kit)** — إنشاء ملف HTML جاهز للطباعة يحتوي على مفتاح الاسترداد ورمز **QR Code**، مع إمكانية اختبار المفتاح وتجديده وحماية من المحاولات المتكررة.
+- **كشف المتطفلين (Intruder Detection)** — التقاط صورة تلقائية بالكاميرا بعد **3 محاولات خاطئة متتالية** لكلمة المرور مع مهلة انتظار تصاعدية، وحفظ السجلات مشفرة داخل تبويب **المتطفل** المخصص.
+- **معاينة آمنة داخل الذاكرة** — معاينة **الصور** (بالأبعاد الأصلية مع زر `100% / ملاءمة`)، والملفات النصية (`.txt`, `.log`, `.md`, `.csv`, `.json`)، ومستندات **Word** (`.docx`) مباشرة داخل الذاكرة بدون ترك ملفات مكشوفة على القرص. مشغّل **الفيديو** المدمج يمسح الملفات المؤقتة تلقائياً عند الإغلاق.
+- **ملاحظات سرية مشفرة** — مفكرة خاصة مدمجة لحفظ النصوص والمعلومات الحساسة وتفريغها من الذاكرة فوراً عند القفل.
+- **تنظيم داخلي ذكي** — مجلدات مخصصة، بحث فوري وتصفية حسب النوع، **سلة مهملات مدمجة** (حفظ لمدة 30 يوماً مع الاستعادة)، ودعم **المساحة الإضافية**.
+- **قفل تلقائي ذكي** — قفل الخزنة تلقائياً عند الخمول أو فوراً عند قفل ويندوز (`Win+L`).
+- **نسخ احتياطي مشفر (`.zip`) و Google Drive** — إنشاء نسخ احتياطية مشفرة مع **شريط تقدّم لحظي والوقت المتبقي (ETA)**، وخيار الإرسال المباشر إلى **Google Drive**.
+- **5 لغات (دعم كامل لـ RTL/LTR)** — تبديل فوري بين **العربية** و**English** و**Français** و**Español** و**Deutsch** مع واجهة داكنة عصرية بتصميم **Liquid Glass**.
+- **تكامل مع ويندوز ودليل استخدام** — خيار الإضافة إلى قائمة النقر بالزر الأيمن في مستكشف ويندوز (بدون صلاحيات مسؤول) ودليل استخدام مدمج يعمل بدون إنترنت.
+
+### التحميل والتثبيت
+
+1. انتقل إلى صفحة [**الإصدارات (Releases)**](../../releases/latest) وحمّل ملف **`SecureVault_Setup.exe`**.
+2. **متطلبات التشغيل**: Windows 10 / 11 (64-bit). حزمة مستقلة بالكامل ولا تحتاج لتثبيت `.NET`.
+3. شغّل `SecureVault_Setup.exe` واتبع خطوات التثبيت.
+
+#### التحقق من سلامة الملف (SHA256)
+
+```powershell
+Get-FileHash .\SecureVault_Setup.exe -Algorithm SHA256
+```
+
+#### ملاحظة حول Windows SmartScreen
+
+بما أن هذا الإصدار المجاني مستقل ولا يحتوي على شهادة توقيع رقمي تجارية، قد يعرض ويندوز رسالة الحماية *"Windows protected your PC"* عند أول تشغيل. بعد التأكد من تطابق قيمة `SHA256` الرسمية، اضغط على:
+
+**`More info` (معلومات إضافية) ← `Run anyway` (التشغيل على أي حال).**
+
+---
+
+## License / الترخيص
+
+This release is **free for personal use**, **closed-source**, and licensed under the proprietary [LICENSE](LICENSE).  
+Copyright © 2026 **Eng Ismael Wahed**. All rights reserved.
+
+> **Disclaimer**: Always keep an offline backup of your vault and your Recovery Key in a safe place. Because encryption is strictly client-side and zero-knowledge, lost passwords cannot be recovered by the developer without your Recovery Key.
+
+---
+
+## Support / الدعم الفني
+
+- **Developer**: Eng Ismael Wahed
+- **WhatsApp**: [https://wa.me/201096754711](https://wa.me/201096754711)

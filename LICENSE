@@ -1,0 +1,60 @@
+SecureVault End-User License Agreement (Proprietary License)
+=============================================================
+
+Copyright (c) 2026 Eng Ismael Wahed. All rights reserved.
+
+SOFTWARE: SecureVault (v1.4.0)
+AUTHOR / PUBLISHER: Eng Ismael Wahed
+DESCRIPTION: Offline AES-256-GCM Encrypted Personal Vault
+
+1. OWNERSHIP & INTELLECTUAL PROPERTY
+SecureVault, including all source code, compiled binaries, user interface
+designs, vector graphics, icons, localization dictionaries, and documentation
+(collectively, the "Software"), is the exclusive intellectual property of
+Eng Ismael Wahed and is protected by applicable copyright laws and
+international treaties. This Software is licensed, not sold.
+
+2. GRANT OF LICENSE
+Subject to compliance with this Agreement, you are granted a limited,
+non-exclusive, non-transferable, revocable license to install and use the
+Software for personal or authorized internal purposes on Windows computers
+that you own or control.
+
+3. RESTRICTIONS
+You may NOT, directly or indirectly:
+  a) Copy, reproduce, publish, rent, lease, sublicense, sell, or redistribute
+     the Software (in whole or in part) without prior written permission from
+     Eng Ismael Wahed.
+  b) Reverse engineer, decompile, disassemble, deobfuscate, or attempt to
+     derive the source code or internal architecture of the Software, except
+     to the strictly limited extent permitted by mandatory applicable law.
+  c) Modify, translate, adapt, or create derivative works based on the
+     Software.
+  d) Remove, alter, or obscure any copyright, ownership, trademark, or
+     attribution notices within the Software or its documentation.
+
+4. PRIVACY & OFFLINE OPERATION
+SecureVault operates 100% offline. Your encrypted vault files, keys, notes,
+and settings remain solely on your device. Because the Software uses
+zero-knowledge client-side encryption (AES-256-GCM / PBKDF2-SHA256), the
+author cannot access or recover lost passwords or lost Recovery Keys.
+
+5. THIRD-PARTY COMPONENTS
+This distribution may include third-party open-source libraries (such as
+.NET Runtime, OpenCvSharp4, and QRCoder), which remain governed by their
+respective licenses.
+
+6. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL ENG ISMAEL
+WAHED BE LIABLE FOR ANY DATA LOSS, INDIRECT, INCIDENTAL, SPECIAL, OR
+CONSEQUENTIAL DAMAGES ARISING FROM THE USE OR INABILITY TO USE THE SOFTWARE.
+Always maintain separate offline encrypted backups of your important data.
+
+7. TERMINATION
+This license terminates automatically if you breach any term of this
+Agreement. Upon termination, you must cease using and remove all copies of
+the Software (note: your encrypted vault folder remains under your control).
+
+Copyright (c) 2026 Eng Ismael Wahed. All rights reserved.
