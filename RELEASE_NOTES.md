@@ -1,5 +1,6 @@
 # SecureVault v1.4.0 — Release Notes
 
+**Live Download Page / صفحة التحميل:** [https://ismaelwahed.github.io/SecureVault/](https://ismaelwahed.github.io/SecureVault/)  
 **Free Public Release (إصدار عام مجاني بالكامل)**  
 **Developer / Publisher**: Eng Ismael Wahed  
 **Platform**: Windows 10 / 11 (64-bit, self-contained — no .NET required)
@@ -8,9 +9,9 @@
 
 ## Installer & Verification
 
-| File | Size | SHA256 |
-| --- | --- | --- |
-| `SecureVault_Setup.exe` | **75.68 MB** (`79,357,306` bytes) | `CD43FC186F7FDDC0D65E5D03E4E5E14C4F30E69F79516CD8D118E871B5CBADE1` |
+| File | Size | SHA256 | VirusTotal |
+| --- | --- | --- | --- |
+| `SecureVault_Setup.exe` | **75.68 MB** (`79,357,306` bytes) | `CD43FC186F7FDDC0D65E5D03E4E5E14C4F30E69F79516CD8D118E871B5CBADE1` | [Check Hash](https://www.virustotal.com/gui/file/CD43FC186F7FDDC0D65E5D03E4E5E14C4F30E69F79516CD8D118E871B5CBADE1) |
 
 Verify in PowerShell after downloading:
 
@@ -38,6 +39,8 @@ Get-FileHash .\SecureVault_Setup.exe -Algorithm SHA256
 ---
 
 ## Screenshots Preview / لقطات من الإصدار
+
+![SecureVault v1.4.0 Animated Walkthrough](https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/demo.gif)
 
 | | |
 | :---: | :---: |

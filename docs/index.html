@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureVault v1.4.0 — Free Offline Encrypted Vault for Windows</title>
+  <meta name="description" content="SecureVault v1.4.0 is a free, 100% offline AES-256-GCM encrypted personal file vault for Windows 10/11. Zero servers, zero subscriptions, zero tracking." />
+  <meta property="og:title" content="SecureVault v1.4.0 — Offline Encrypted Vault for Windows" />
+  <meta property="og:description" content="Offline-first encrypted vault for Windows — zero servers, zero subscriptions, free forever." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/01-login-en.png" />
+  <style>
+    :root {
+      --bg-0: #060b14;
+      --bg-1: #0b1424;
+      --bg-2: #0f1f38;
+      --glass: rgba(20, 32, 54, 0.58);
+      --glass-strong: rgba(15, 25, 44, 0.82);
+      --border: rgba(148, 197, 255, 0.16);
+      --border-top: rgba(226, 242, 255, 0.28);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --blue: #3b82f6;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --radius: 16px;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Tahoma, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 520px at 14% -8%, rgba(56, 189, 248, 0.18), transparent 62%),
+        radial-gradient(850px 520px at 88% 4%, rgba(59, 130, 246, 0.16), transparent 60%),
+        linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 48%, var(--bg-0) 100%);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-top);
+      border-radius: var(--radius);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(6, 11, 20, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      height: 66px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-ver {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      direction: ltr;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 10px;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+    .nav-link:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+
+    .lang-btn {
+      cursor: pointer;
+      border: 1px solid var(--border-top);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .lang-btn:hover { background: rgba(56, 189, 248, 0.22); transform: translateY(-1px); }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 42px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #f8fafc 20%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.03rem;
+      padding: 15px 30px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.45), 0 0 28px rgba(56, 189, 248, 0.24);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      box-shadow: 0 14px 36px rgba(37, 99, 235, 0.56), 0 0 36px rgba(56, 189, 248, 0.34);
+    }
+
+    .hero-meta {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 34px;
+    }
+
+    .demo-frame {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 10px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(56,189,248,0.05));
+      border: 1px solid var(--border-top);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    .demo-frame img {
+      width: 100%;
+      border-radius: 12px;
+      background: #0b1220;
+    }
+
+    /* Sections */
+    section { padding: 40px 0; }
+    .sec-head {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .sec-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .sec-head p { color: var(--muted); font-size: 0.98rem; }
+
+    /* Trust strip */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .trust-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .trust-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #bae6fd;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hash-box {
+      font-family: Consolas, "Cascadia Mono", monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+      background: rgba(6, 11, 20, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      word-break: break-all;
+      direction: ltr;
+      text-align: left;
+    }
+    .btn-subtle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-subtle:hover { background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.42); }
+    .trust-note { font-size: 0.88rem; color: var(--muted); }
+    .trust-note strong { color: #e2e8f0; }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      padding: 22px;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.42);
+    }
+    .feat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+    .feature-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .feature-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .shot-card {
+      padding: 10px;
+      cursor: zoom-in;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+    .shot-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+    .shot-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 10px;
+      background: #0b1220;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    .shot-cap {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 10px 6px 4px;
+    }
+
+    /* Roadmap */
+    .roadmap-box {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      align-items: center;
+    }
+    .plat-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(6, 11, 20, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .plat-name { font-weight: 700; font-size: 0.96rem; }
+    .plat-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .plat-now { background: rgba(52, 211, 153, 0.16); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .plat-soon { background: rgba(251, 191, 36, 0.12); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.3); }
+
+    /* Footer */
+    footer {
+      margin-top: 26px;
+      padding: 28px 0 40px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .footer-links a {
+      color: #cbd5e1;
+      transition: color 0.15s ease;
+    }
+    .footer-links a:hover { color: var(--cyan); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(3, 6, 12, 0.88);
+      backdrop-filter: blur(8px);
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-inner {
+      position: relative;
+      max-width: 96vw;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .lb-img {
+      max-width: 92vw;
+      max-height: 80vh;
+      border-radius: 12px;
+      border: 1px solid var(--border-top);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
+      background: #0b1220;
+    }
+    .lb-cap { font-size: 0.95rem; font-weight: 600; color: #e2e8f0; text-align: center; }
+    .lb-bar { display: flex; gap: 10px; }
+
+    @media (max-width: 640px) {
+      .nav-link { display: none; }
+      .hero { padding-top: 38px; }
+      .btn-primary { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#2563eb"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 4 L56 13 V31 C56 45 45 55 32 60 C19 55 8 45 8 31 V13 Z" fill="rgba(56,189,248,0.16)" stroke="url(#sg)" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M24 30 V24 C24 19 27.6 15.5 32 15.5 C36.4 15.5 40 19 40 24 V30" fill="none" stroke="#e0f2fe" stroke-width="3.2" stroke-linecap="round"/>
+          <rect x="20" y="29" width="24" height="19" rx="4" fill="url(#sg)"/>
+          <circle cx="32" cy="38.5" r="2.6" fill="#060b14"/>
+        </svg>
+        <span>SecureVault</span>
+        <span class="brand-ver">v1.4.0</span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="#features" data-en="Features" data-ar="المميزات">Features</a>
+        <a class="nav-link" href="#screenshots" data-en="Screenshots" data-ar="اللقطات">Screenshots</a>
+        <a class="nav-link" href="https://github.com/ismaelwahed/SecureVault" target="_blank" rel="noopener">GitHub</a>
+        <button id="langToggle" class="lang-btn" type="button">العربية</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="pill" data-en="🛡️ 100% Offline • Free Release • Windows 10/11 (64-bit)" data-ar="🛡️ يعمل 100% بدون إنترنت • مجاني بالكامل • ويندوز 10/11 (64-bit)">
+          🛡️ 100% Offline • Free Release • Windows 10/11 (64-bit)
+        </div>
+        <h1 data-en="SecureVault v1.4.0" data-ar="SecureVault v1.4.0">SecureVault v1.4.0</h1>
+        <p class="hero-sub" data-en="Offline-first encrypted vault for Windows — zero servers, zero subscriptions, free forever." data-ar="خزنة رقمية مشفّرة بالكامل لويندوز بدون إنترنت — بلا خوادم، بلا اشتراكات، ومجانية للأبد.">
+          Offline-first encrypted vault for Windows — zero servers, zero subscriptions, free forever.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://github.com/ismaelwahed/SecureVault/releases/download/v1.4.0/SecureVault_Setup.exe">
+            <span>⬇</span>
+            <span data-en="Download Free for Windows" data-ar="تحميل مجاني لويندوز">Download Free for Windows</span>
+          </a>
+        </div>
+        <div class="hero-meta" data-en="SecureVault_Setup.exe • 75.68 MB • Self-contained (no .NET runtime needed)" data-ar="SecureVault_Setup.exe • 75.68 MB • حزمة مستقلة لا تحتاج لتثبيت .NET">
+          SecureVault_Setup.exe • 75.68 MB • Self-contained (no .NET runtime needed)
+        </div>
+
+        <div class="demo-frame">
+          <img src="https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/demo.gif" alt="SecureVault v1.4.0 Animated Walkthrough" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Security Strip -->
+    <section id="security">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="glass trust-card">
+            <div class="trust-title" data-en="🔐 Verify SHA256 Checksum" data-ar="🔐 التحقق من بصمة SHA256">🔐 Verify SHA256 Checksum</div>
+            <div id="shaValue" class="hash-box">CD43FC186F7FDDC0D65E5D03E4E5E14C4F30E69F79516CD8D118E871B5CBADE1</div>
+            <button id="copyShaBtn" class="btn-subtle" type="button" data-en="Copy SHA256" data-ar="نسخ SHA256">Copy SHA256</button>
+          </div>
+
+          <div class="glass trust-card">
+            <div class="trust-title" data-en="🪟 Windows SmartScreen Guide" data-ar="🪟 ملاحظة Windows SmartScreen">🪟 Windows SmartScreen Guide</div>
+            <p class="trust-note" data-en="Independent free releases without a commercial code-signing certificate may trigger SmartScreen on first run. After verifying the SHA256 above, click: <strong>More info → Run anyway</strong>." data-ar="الإصدارات المجانية المستقلة بدون شهادة توقيع تجارية قد تعرض رسالة حماية ويندوز عند أول تشغيل. بعد التأكد من مطابقة بصمة SHA256 اضغط: <strong>معلومات إضافية ← التشغيل على أي حال</strong>.">
+              Independent free releases without a commercial code-signing certificate may trigger SmartScreen on first run. After verifying the SHA256 above, click: <strong>More info → Run anyway</strong>.
+            </p>
+          </div>
+
+          <div class="glass trust-card">
+            <div class="trust-title" data-en="🧪 VirusTotal Hash Check" data-ar="🧪 فحص VirusTotal">🧪 VirusTotal Hash Check</div>
+            <p class="trust-note" data-en="Inspect the exact SHA256 hash report or verify the installer directly on VirusTotal before installing." data-ar="افحص بصمة الملف الرسمية أو تحقّق من سلامة ملف التثبيت مباشرة عبر VirusTotal قبل التثبيت.">
+              Inspect the exact SHA256 hash report or verify the installer directly on VirusTotal before installing.
+            </p>
+            <a class="btn-subtle" href="https://www.virustotal.com/gui/file/CD43FC186F7FDDC0D65E5D03E4E5E14C4F30E69F79516CD8D118E871B5CBADE1" target="_blank" rel="noopener" data-en="Open on VirusTotal ↗" data-ar="عرض الفحص على VirusTotal ↗">Open on VirusTotal ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-en="Built for Privacy & Speed" data-ar="مصمّم للخصوصية والسرعة">Built for Privacy & Speed</h2>
+          <p data-en="Lightweight native Windows experience optimized even for 4 GB RAM laptops." data-ar="تجربة ويندوز أصلية وخفيفة جداً تعمل بسلاسة حتى على أجهزة 4 GB RAM.">
+            Lightweight native Windows experience optimized even for 4 GB RAM laptops.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="glass feature-card">
+            <div class="feat-icon">🔒</div>
+            <h3 data-en="AES-256-GCM Offline Encryption" data-ar="تشفير AES-256-GCM محلي بالكامل">AES-256-GCM Offline Encryption</h3>
+            <p data-en="Industry-standard authenticated encryption with PBKDF2-SHA256, offline 2FA (QR Code), Action PIN, and printable Emergency Recovery Kit." data-ar="تشفير قوي موثّق محلياً مع مصادقة ثنائية بدون إنترنت ورمز QR، وقفل PIN اختياري للعمليات، وحقيبة استرداد طوارئ قابلة للطباعة.">
+              Industry-standard authenticated encryption with PBKDF2-SHA256, offline 2FA (QR Code), Action PIN, and printable Emergency Recovery Kit.
+            </p>
+          </article>
+
+          <article class="glass feature-card">
+            <div class="feat-icon">🚨</div>
+            <h3 data-en="Intruder Detection" data-ar="كشف المتطفلين">Intruder Detection</h3>
+            <p data-en="Captures a silent webcam snapshot after 3 consecutive failed unlock attempts with progressive lockout and encrypted alert logs." data-ar="يلتقط صورة تلقائياً بالكاميرا بعد 3 محاولات خاطئة متتالية مع مهلة انتظار تصاعدية وحفظ السجلات مشفّرة داخل تبويب مخصص.">
+              Captures a silent webcam snapshot after 3 consecutive failed unlock attempts with progressive lockout and encrypted alert logs.
+            </p>
+          </article>
+
+          <article class="glass feature-card">
+            <div class="feat-icon">👁️</div>
+            <h3 data-en="In-Memory Preview" data-ar="معاينة آمنة داخل الذاكرة">In-Memory Preview</h3>
+            <p data-en="Preview images (100% / Fit), text files, and Word (.docx) documents directly in RAM with zero plaintext temp files, plus auto-cleaned video playback." data-ar="عاين الصور (100% / ملاءمة) والملفات النصية ومستندات Word داخل الذاكرة مباشرة دون ترك ملفات مكشوفة، مع مسح تلقائي لملفات الفيديو المؤقتة.">
+              Preview images (100% / Fit), text files, and Word (.docx) documents directly in RAM with zero plaintext temp files, plus auto-cleaned video playback.
+            </p>
+          </article>
+
+          <article class="glass feature-card">
+            <div class="feat-icon">☁️</div>
+            <h3 data-en="Encrypted Backup + Google Drive" data-ar="نسخ احتياطي مشفّر + Google Drive">Encrypted Backup + Google Drive</h3>
+            <p data-en="Real-time progress bar with live ETA for exporting encrypted .zip backups locally or sending them straight to Google Drive." data-ar="شريط تقدّم لحظي مع الوقت المتبقي (ETA) لتصدير نسخة .zip مشفّرة محلياً أو رفعها مباشرة إلى Google Drive.">
+              Real-time progress bar with live ETA for exporting encrypted .zip backups locally or sending them straight to Google Drive.
+            </p>
+          </article>
+
+          <article class="glass feature-card">
+            <div class="feat-icon">📝</div>
+            <h3 data-en="Secret Notes & Trash" data-ar="ملاحظات سرية وسلة مهملات">Secret Notes & Trash</h3>
+            <p data-en="Built-in encrypted notepad, internal folders, instant search & type filter, 30-day soft-delete Trash recovery, and Secondary Space support." data-ar="مفكرة سرية مشفّرة، مجلدات داخلية، بحث فوري، سلة مهملات تحفظ المحذوفات 30 يوماً مع الاستعادة، ودعم المساحة الإضافية.">
+              Built-in encrypted notepad, internal folders, instant search & type filter, 30-day soft-delete Trash recovery, and Secondary Space support.
+            </p>
+          </article>
+
+          <article class="glass feature-card">
+            <div class="feat-icon">🌍</div>
+            <h3 data-en="5 Languages (Full RTL/LTR)" data-ar="5 لغات مع دعم كامل لـ RTL/LTR">5 Languages (Full RTL/LTR)</h3>
+            <p data-en="Switch instantly between English, Arabic (RTL), French, Spanish, and German with a sleek dark Liquid Glass interface." data-ar="تبديل فوري بين العربية (RTL) والإنجليزية والفرنسية والإسبانية والألمانية بواجهة Liquid Glass داكنة وعصرية.">
+              Switch instantly between English, Arabic (RTL), French, Spanish, and German with a sleek dark Liquid Glass interface.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section id="screenshots">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-en="Inside SecureVault" data-ar="لقطات من داخل SecureVault">Inside SecureVault</h2>
+          <p data-en="Click any screenshot to enlarge it." data-ar="اضغط على أي لقطة لتكبيرها.">Click any screenshot to enlarge it.</p>
+        </div>
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Platform Roadmap -->
+    <section id="roadmap">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-en="Platform Support & Roadmap" data-ar="الأنظمة المدعومة وخارطة الطريق">Platform Support & Roadmap</h2>
+          <p data-en="Continuous updates and new features ahead." data-ar="تحديثات مستمرة وميزات جديدة قادمة بإذن الله.">Continuous updates and new features ahead.</p>
+        </div>
+        <div class="glass roadmap-box">
+          <div class="plat-item">
+            <span class="plat-name">Windows 10 / 11 (64-bit)</span>
+            <span class="plat-badge plat-now" data-en="Available v1.4.0" data-ar="متاح الآن v1.4.0">Available v1.4.0</span>
+          </div>
+          <div class="plat-item">
+            <span class="plat-name">Linux</span>
+            <span class="plat-badge plat-soon" data-en="Planned" data-ar="مخطط له">Planned</span>
+          </div>
+          <div class="plat-item">
+            <span class="plat-name">macOS</span>
+            <span class="plat-badge plat-soon" data-en="Planned" data-ar="مخطط له">Planned</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong data-en="Developed by Eng Ismael Wahed" data-ar="تطوير م. إسماعيل وحيد — Eng Ismael Wahed">Developed by Eng Ismael Wahed</strong></div>
+      <div class="footer-links">
+        <a href="https://github.com/ismaelwahed/SecureVault" target="_blank" rel="noopener" data-en="GitHub Repository" data-ar="مستودع GitHub">GitHub Repository</a>
+        <a href="https://github.com/ismaelwahed/SecureVault/releases/tag/v1.4.0" target="_blank" rel="noopener" data-en="Release Notes (v1.4.0)" data-ar="ملاحظات الإصدار (v1.4.0)">Release Notes (v1.4.0)</a>
+        <a href="https://wa.me/201096754711" target="_blank" rel="noopener" data-en="WhatsApp Support" data-ar="دعم واتساب">WhatsApp Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-inner">
+      <img id="lbImg" class="lb-img" src="" alt="" />
+      <div id="lbCap" class="lb-cap"></div>
+      <div class="lb-bar">
+        <button id="lbPrev" class="btn-subtle" type="button" data-en="← Prev" data-ar="السابق →">← Prev</button>
+        <button id="lbClose" class="btn-subtle" type="button" data-en="Close (Esc)" data-ar="إغلاق (Esc)">Close (Esc)</button>
+        <button id="lbNext" class="btn-subtle" type="button" data-en="Next →" data-ar="← التالي">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const RAW = "https://raw.githubusercontent.com/ismaelwahed/SecureVault/main/screenshots/";
+      const SHA256 = "CD43FC186F7FDDC0D65E5D03E4E5E14C4F30E69F79516CD8D118E871B5CBADE1";
+      const shots = [
+        { file: "01-login-en.png", en: "Login Screen (English)", ar: "شاشة فتح الخزنة (إنجليزي)" },
+        { file: "02-login-ar-rtl.png", en: "Login Screen (Arabic RTL)", ar: "شاشة فتح الخزنة (عربي RTL)" },
+        { file: "03-main-files.png", en: "Vault Files & Folders", ar: "إدارة الملفات والمجلدات" },
+        { file: "04-settings-dropdown.png", en: "Liquid Glass Settings Menu", ar: "قائمة الإعدادات الزجاجية" },
+        { file: "05-secret-notes.png", en: "Encrypted Secret Notes", ar: "الملاحظات السرية المشفّرة" },
+        { file: "06-trash.png", en: "Built-in Trash (30-Day Recovery)", ar: "سلة المهملات المدمجة" },
+        { file: "07-intruder-tab.png", en: "Intruder Detection Log (Demo)", ar: "سجل كشف المتطفلين (تجريبي)" },
+        { file: "08-backup-dialog.png", en: "Encrypted Backup & Google Drive", ar: "النسخ الاحتياطي و Google Drive" },
+        { file: "09-preview-dialog.png", en: "Safe In-Memory Preview (100% / Fit)", ar: "معاينة داخل الذاكرة بدون ملفات مؤقتة" },
+        { file: "10-user-guide.png", en: "Built-in Offline User Guide", ar: "دليل الاستخدام المدمج" }
+      ];
+
+      let lang = "en";
+      let currentIdx = 0;
+
+      const grid = document.getElementById("galleryGrid");
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      const langToggle = document.getElementById("langToggle");
+      const copyBtn = document.getElementById("copyShaBtn");
+
+      function renderGallery() {
+        grid.innerHTML = "";
+        shots.forEach((s, idx) => {
+          const card = document.createElement("div");
+          card.className = "glass shot-card";
+          const img = document.createElement("img");
+          img.className = "shot-thumb";
+          img.loading = "lazy";
+          img.src = RAW + s.file;
+          img.alt = lang === "ar" ? s.ar : s.en;
+          const cap = document.createElement("div");
+          cap.className = "shot-cap";
+          cap.textContent = lang === "ar" ? s.ar : s.en;
+          card.appendChild(img);
+          card.appendChild(cap);
+          card.addEventListener("click", () => openLightbox(idx));
+          grid.appendChild(card);
+        });
+      }
+
+      function applyLang(next) {
+        lang = next;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        langToggle.textContent = lang === "ar" ? "English" : "العربية";
+        document.querySelectorAll("[data-en][data-ar]").forEach((el) => {
+          const htmlVal = el.getAttribute("data-" + lang);
+          if (htmlVal !== null) el.innerHTML = htmlVal;
+        });
+        renderGallery();
+        if (lb.classList.contains("open")) showSlide(currentIdx);
+      }
+
+      function showSlide(idx) {
+        currentIdx = (idx + shots.length) % shots.length;
+        const s = shots[currentIdx];
+        lbImg.src = RAW + s.file;
+        lbImg.alt = lang === "ar" ? s.ar : s.en;
+        lbCap.textContent = lang === "ar" ? s.ar : s.en;
+      }
+
+      function openLightbox(idx) {
+        showSlide(idx);
+        lb.classList.add("open");
+      }
+
+      function closeLightbox() {
+        lb.classList.remove("open");
+        lbImg.src = "";
+      }
+
+      langToggle.addEventListener("click", () => applyLang(lang === "en" ? "ar" : "en"));
+
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(SHA256);
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = SHA256;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        copyBtn.textContent = lang === "ar" ? "✓ تم النسخ!" : "✓ Copied!";
+        setTimeout(() => {
+          copyBtn.textContent = lang === "ar" ? "نسخ SHA256" : "Copy SHA256";
+        }, 1800);
+      });
+
+      document.getElementById("lbClose").addEventListener("click", closeLightbox);
+      document.getElementById("lbPrev").addEventListener("click", () => showSlide(currentIdx - 1));
+      document.getElementById("lbNext").addEventListener("click", () => showSlide(currentIdx + 1));
+      lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+      document.addEventListener("keydown", (e) => {
+        if (!lb.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowLeft") showSlide(currentIdx - 1);
+        else if (e.key === "ArrowRight") showSlide(currentIdx + 1);
+      });
+
+      renderGallery();
+    })();
+  </script>
+</body>
+</html>

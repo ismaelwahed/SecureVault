@@ -1,10 +1,19 @@
 # SecureVault v1.4.0
 
+![Version](https://img.shields.io/badge/version-v1.4.0-0ea5e9?style=for-the-badge)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-2563eb?style=for-the-badge)
+![License](https://img.shields.io/badge/license-Freeware%20%E2%80%94%20Proprietary-6366f1?style=for-the-badge)
+![Languages](https://img.shields.io/badge/languages-5%20Languages-38bdf8?style=for-the-badge)
+![Offline](https://img.shields.io/badge/100%25-Offline-10b981?style=for-the-badge)
+
 **100% Offline AES-256-GCM Encrypted Personal Vault for Windows**  
 **خزنة رقمية شخصية مشفّرة بالكامل وتعمل بدون إنترنت على ويندوز**
 
+> **🌐 Live Download Page / صفحة التحميل المباشرة:** **[https://ismaelwahed.github.io/SecureVault/](https://ismaelwahed.github.io/SecureVault/)**  
 > **Free Release (مجاني بالكامل)** — Closed-source proprietary software.  
 > **Developed by Eng Ismael Wahed**
+
+![SecureVault v1.4.0 Animated Walkthrough](screenshots/demo.gif)
 
 ---
 
@@ -72,6 +81,9 @@
 Get-FileHash .\SecureVault_Setup.exe -Algorithm SHA256
 ```
 
+- **SHA256:** `CD43FC186F7FDDC0D65E5D03E4E5E14C4F30E69F79516CD8D118E871B5CBADE1`
+- **VirusTotal Scan:** [Inspect hash on VirusTotal](https://www.virustotal.com/gui/file/CD43FC186F7FDDC0D65E5D03E4E5E14C4F30E69F79516CD8D118E871B5CBADE1)
+
 Compare the output hash with the `SHA256` published in the release notes for your version.
 
 #### Windows SmartScreen Note
@@ -112,6 +124,9 @@ Because this free independent release is distributed without a commercial code-s
 ```powershell
 Get-FileHash .\SecureVault_Setup.exe -Algorithm SHA256
 ```
+
+- **بصمة SHA256:** `CD43FC186F7FDDC0D65E5D03E4E5E14C4F30E69F79516CD8D118E871B5CBADE1`
+- **فحص VirusTotal:** [تحقّق من البصمة على VirusTotal](https://www.virustotal.com/gui/file/CD43FC186F7FDDC0D65E5D03E4E5E14C4F30E69F79516CD8D118E871B5CBADE1)
 
 #### ملاحظة حول Windows SmartScreen
 
